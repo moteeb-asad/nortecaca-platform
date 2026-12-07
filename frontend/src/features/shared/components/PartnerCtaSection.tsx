@@ -1,6 +1,6 @@
 import MultiImageTextSection from "@/src/components/ui/MultiImageTextSection";
 
-export default function ContactSection() {
+export default function PartnerCtaSection() {
   return (
     <MultiImageTextSection
       imageSrc="/assets/images/multi-img.png"

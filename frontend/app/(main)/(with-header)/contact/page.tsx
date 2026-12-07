@@ -1,7 +1,7 @@
 import PageBanner from "@/src/components/ui/PageBanner";
 import ContactFormSection from "@/src/features/contact/components/ContactFormSection";
 import ContactInfoSection from "@/src/features/contact/components/ContactInfoSection";
-import ContactSection from "@/src/features/home/components/ContactSection";
+import PartnerCtaSection from "@/src/features/shared/components/PartnerCtaSection";
 
 export default function ContactPage() {
   return (
@@ -13,7 +13,7 @@ export default function ContactPage() {
       />
       <ContactFormSection />
       <ContactInfoSection />
-      <ContactSection />
+      <PartnerCtaSection />
     </>
   );
 }
