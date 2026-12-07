@@ -98,6 +98,7 @@ Open http://localhost:3000. The root route redirects to `/home`.
 │     ├─ lib/         helpers (cn)
 │     └─ types/
 ├─ backend/           Strapi app: config/, src/api/, database/, public/
+├─ docs/decisions/    one file per architectural decision
 └─ .github/workflows/ CI: lint, test and build for both apps on pull requests
 ```
 
