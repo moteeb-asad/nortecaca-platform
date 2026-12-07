@@ -51,6 +51,7 @@ Run each command from its own folder. The app-specific commands are in each app'
 ### Process
 
 - Keep [README.md](README.md) in step with the project: when a script, environment variable or setup step changes, update it in the same commit.
+- Record each architectural decision as a new file in `docs/decisions/` (copy `0000-template.md`). Never edit an accepted decision: write a new one that supersedes it.
 - Commit messages follow the format in [Commit messages](#commit-messages).
 - Before every push, run from the changed app's folder and push only if all pass. Frontend: `npm run lint`, `npm run build`. Backend: `npm run build`.
 
