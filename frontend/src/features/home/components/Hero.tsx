@@ -18,7 +18,10 @@ export default function Hero() {
   };
 
   return (
-    <div className="hero-slider-wrap relative overflow-x-hidden">
+    <div
+      data-page-banner
+      className="hero-slider-wrap relative overflow-x-hidden"
+    >
       <Slider {...settings}>
         {[...Array(slideCount)].map((_, index) => (
           <div key={index}>

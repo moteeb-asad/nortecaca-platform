@@ -34,9 +34,12 @@ Run from `frontend/`.
 ## Layout
 
 ```
-app/                       routes only: (main)/(with-header)/{home,about,hunts,partnerships,contact}
+app/                       routes only
+└─ (main)/
+   ├─ (with-header)/       pages with the header: home, about, hunts, partnerships, contact
+   └─ (without-header)/    pages with no header (none yet)
 src/
-├─ components/             shared pieces: layout/ (header, footer), ui/, icons/
+├─ components/             shared pieces: layout/ (PageShell, header, footer), ui/ (Button, PageBanner, ...), icons/
 ├─ features/               code for one feature: home/, hunts/, contact/, shared/
 ├─ lib/                    small helpers (cn.ts)
 └─ types/                  shared types
@@ -51,6 +54,9 @@ src/
 - Import with the `@/src/...` alias, as the existing code does.
 - Style with Tailwind utilities. Use the theme tokens in `app/globals.css` (`--color-brand`, `--color-accent`) instead of hard-coded colours. Merge class names with `cn()` from `src/lib/cn.ts`.
 - Reuse the shared UI (`Button`, `ImageTextSection`, `MultiImageTextSection`) before adding a new one.
+- Both route group layouts (`app/(main)/(with-header)/layout.tsx`, `app/(main)/(without-header)/layout.tsx`) only render `PageShell` from `src/components/layout/PageShell.tsx`. Put the header, footer and page frame there, not in the layouts or pages.
+- Header style follows the page. A page that starts with a banner (`PageBanner`, or any element with `data-page-banner`) gets a transparent header over it. A page without a banner gets a solid white header. Don't pass a header prop from a page: a page can't pass props to its layout. See decision [0002](../docs/decisions/0002-banner-driven-header.md).
+- Start every banner page with `PageBanner`, as its first element. Don't build one-off banners.
 - The web app reads data from the Strapi API. It never connects to the database.
 
 ### Lint

@@ -17,3 +17,11 @@ export type ImageTextSectionProps = {
   ctaText: string;
   ctaHref: string;
 };
+
+export type PageBannerProps = {
+  title: ReactNode;
+  description?: ReactNode;
+  // Leave out for a text-only banner on the brand colour.
+  imageSrc?: string;
+  imageAlt?: string;
+};
