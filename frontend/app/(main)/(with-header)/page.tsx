@@ -1,5 +1,5 @@
 import Hero from "@/src/features/home/components/Hero";
-import ContactSection from "@/src/features/home/components/ContactSection";
+import PartnerCtaSection from "@/src/features/shared/components/PartnerCtaSection";
 import AboutSection from "@/src/features/home/components/AboutSection";
 
 export default function Home() {
@@ -7,7 +7,7 @@ export default function Home() {
     <>
       <Hero />
       <AboutSection />
-      <ContactSection />
+      <PartnerCtaSection />
     </>
   );
 }
