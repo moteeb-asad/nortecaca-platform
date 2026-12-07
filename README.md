@@ -72,7 +72,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. The root route redirects to `/home`.
+Open http://localhost:3000. The home page is the root route (`/`).
 
 ## Scripts
 

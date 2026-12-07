@@ -1,12 +1,23 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Slider from "react-slick";
 import Button from "@/src/components/ui/Button";
+import { cn } from "@/src/lib/cn";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 export default function Hero() {
   const slideCount = 5;
+  // Index of the slide whose text is showing. -1 hides all text: during a slide
+  // change and until the page has loaded, so the text fades in afterwards.
+  const [textSlide, setTextSlide] = useState(-1);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setTextSlide(0));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   const settings = {
     className: "hero-slider",
     dots: true,
@@ -15,6 +26,8 @@ export default function Hero() {
     slidesToShow: 1,
     slidesToScroll: 1,
     arrows: false,
+    beforeChange: () => setTextSlide(-1),
+    afterChange: (current: number) => setTextSlide(current),
   };
 
   return (
@@ -34,7 +47,14 @@ export default function Hero() {
 
               <div className="absolute top-0 h-full w-full">
                 <div className="mx-auto grid h-full max-w-[1320px] grid-cols-12 items-center text-white px-4 py-[15px] sm:px-6 lg:px-8 xl:px-0">
-                  <div className="col-span-12 md:col-span-8 max-[600px]:px-0 max-[600px]:text-center">
+                  <div
+                    className={cn(
+                      "col-span-12 md:col-span-8 max-[600px]:px-0 max-[600px]:text-center",
+                      textSlide === index
+                        ? "translate-y-0 opacity-100 transition-[opacity,transform] delay-200 duration-1000 ease-out motion-reduce:transition-none"
+                        : "translate-y-4 opacity-0",
+                    )}
+                  >
                     <span>20 August</span>
                     <h1 className="mb-[8px] max-w-[250px] text-[32px] font-semibold leading-[39px] max-[600px]:mx-auto sm:max-w-[360px] sm:text-[48px] sm:leading-[55px] lg:ml-[-5px] lg:max-w-[400px] lg:text-[64px] lg:leading-[70px]">
                       Release of 300 Ducks

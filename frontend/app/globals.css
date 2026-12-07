@@ -13,6 +13,21 @@
   --font-sans: var(--font-montserrat);
 }
 
+@theme {
+  --animate-fade-in: fade-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
