@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import BrandLogo from "@/src/components/icons/BrandLogo";
 
 const navItems = [
+  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/hunts", label: "Hunts" },
   { href: "/partnerships", label: "Partnerships" },
