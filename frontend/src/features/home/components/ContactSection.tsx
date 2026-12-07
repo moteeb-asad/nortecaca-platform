@@ -8,7 +8,7 @@ export default function ContactSection() {
       title={<>Do you want to be our partner?</>}
       description="Promote your hunting areas here. Click Contact, fill out the form, and share a few photos. We take care of the rest. See you soon!"
       ctaText="Contact"
-      ctaHref="/contacts"
+      ctaHref="/partnerships"
     />
   );
 }
