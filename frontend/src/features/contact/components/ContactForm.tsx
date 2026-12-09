@@ -17,7 +17,11 @@ export default function ContactForm() {
   const { errors, values } = state;
 
   return (
-    <form action={formAction} noValidate className="relative flex flex-col gap-4">
+    <form
+      action={formAction}
+      noValidate
+      className="relative flex flex-col gap-4"
+    >
       <TextField
         name="name"
         label="Name"

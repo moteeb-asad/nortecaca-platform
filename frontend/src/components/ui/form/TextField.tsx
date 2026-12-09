@@ -1,4 +1,6 @@
-import FormField, { fieldInputClasses } from "@/src/components/ui/form/FormField";
+import FormField, {
+  fieldInputClasses,
+} from "@/src/components/ui/form/FormField";
 import { TextFieldProps } from "@/src/types/form";
 
 export default function TextField({

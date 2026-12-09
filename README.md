@@ -24,10 +24,10 @@ Early development. The public marketing site is built; the backend is set up but
 
 ## Tech stack
 
-| Part     | Folder      | Stack                                                     |
-| -------- | ----------- | --------------------------------------------------------- |
+| Part     | Folder      | Stack                                                          |
+| -------- | ----------- | -------------------------------------------------------------- |
 | Frontend | `frontend/` | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 |
-| Backend  | `backend/`  | Strapi 5 (headless CMS), TypeScript, SQLite in development |
+| Backend  | `backend/`  | Strapi 5 (headless CMS), TypeScript, SQLite in development     |
 
 ## Requirements
 
@@ -76,15 +76,18 @@ Open http://localhost:3000. The home page is the root route (`/`).
 
 ## Scripts
 
-| Where       | Command         | What it does                           |
-| ----------- | --------------- | -------------------------------------- |
-| `frontend/` | `npm run dev`   | Dev server on port 3000                |
-| `frontend/` | `npm run lint`  | ESLint                                 |
-| `frontend/` | `npm run build` | Production build                       |
-| `frontend/` | `npm run start` | Serve the production build             |
-| `backend/`  | `npm run dev`   | Strapi with auto-reload on port 1337   |
-| `backend/`  | `npm run build` | Build the admin panel                  |
-| `backend/`  | `npm run start` | Strapi without auto-reload             |
+| Where       | Command                | What it does                         |
+| ----------- | ---------------------- | ------------------------------------ |
+| `frontend/` | `npm run dev`          | Dev server on port 3000              |
+| `frontend/` | `npm run lint`         | ESLint                               |
+| `frontend/` | `npm run typecheck`    | TypeScript check, no output          |
+| `frontend/` | `npm run format:check` | Prettier check                       |
+| `frontend/` | `npm run format`       | Prettier fix                         |
+| `frontend/` | `npm run build`        | Production build                     |
+| `frontend/` | `npm run start`        | Serve the production build           |
+| `backend/`  | `npm run dev`          | Strapi with auto-reload on port 1337 |
+| `backend/`  | `npm run build`        | Build the admin panel                |
+| `backend/`  | `npm run start`        | Strapi without auto-reload           |
 
 ## Project layout
 
