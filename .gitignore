@@ -20,3 +20,8 @@ Thumbs.db
 
 # Testing
 coverage/
+
+# Local AI agent files
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/handoff.md
