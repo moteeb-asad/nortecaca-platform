@@ -108,11 +108,15 @@ Open http://localhost:3000. The home page is the root route (`/`).
 ## Branching
 
 - `main`: stable.
-- `develop`: integration branch. Feature branches are merged here through pull requests.
+- `develop`: integration branch. The maintainer's feature branches are merged here through pull requests.
 - Work happens on `feature/*`, `docs/*` and similar branches cut from `develop`.
 
 CI runs on every pull request into `main` or `develop`.
 
-## For contributors and AI agents
+## Contributions
+
+This is a personal project. It is not open for contributions: pull requests and issues from others are not accepted.
+
+## AI agents
 
 See [AGENTS.md](AGENTS.md) for the project rules, commit format and review process.
