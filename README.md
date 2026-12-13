@@ -105,6 +105,10 @@ Open http://localhost:3000. The home page is the root route (`/`).
 └─ .github/workflows/ CI: lint, test and build for both apps on pull requests
 ```
 
+## Pre-push hook
+
+`npm install` in `frontend/` sets `core.hooksPath` to `.githooks/`. Before each push the hook runs the same checks as CI for the apps you changed. Skip it once with `git push --no-verify`. CI still runs the checks.
+
 ## Branching
 
 - `main`: stable.
