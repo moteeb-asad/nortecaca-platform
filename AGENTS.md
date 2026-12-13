@@ -35,7 +35,7 @@ Run each command from its own folder. The app-specific commands are in each app'
 
 - `npm install` in each folder installs that app's dependencies.
 - There are no test scripts yet. They are added here as they land.
-- CI (`.github/workflows/ci.yml`) runs on pull requests and pushes to `main` and `develop`. Frontend: lint and build. Backend: build.
+- CI (`.github/workflows/ci.yml`) runs on pull requests and pushes to `main` and `develop`. Frontend: format check, lint, build and typecheck. Backend: build.
 
 ## Rules
 
@@ -53,7 +53,7 @@ Run each command from its own folder. The app-specific commands are in each app'
 - Keep [README.md](README.md) in step with the project: when a script, environment variable or setup step changes, update it in the same commit.
 - Record each architectural decision as a new file in `docs/decisions/` (copy `0000-template.md`). Never edit an accepted decision: write a new one that supersedes it.
 - Commit messages follow the format in [Commit messages](#commit-messages).
-- Before every push, run from the changed app's folder and push only if all pass. Frontend: `npm run lint`, `npm run build`. Backend: `npm run build`.
+- Before every push, run from the changed app's folder and push only if all pass. Frontend: `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm run build`. Backend: `npm run build`. A pre-push hook in `.githooks/` runs these for you. `npm install` in `frontend/` turns it on. Skip once with `git push --no-verify`.
 
 ### Ask first
 

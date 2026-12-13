@@ -1,0 +1,29 @@
+#!/bin/sh
+# Runs the same checks as CI before a push. Skip once with: git push --no-verify
+# Enabled by the "prepare" script in frontend/package.json (core.hooksPath).
+set -e
+
+root=$(git rev-parse --show-toplevel)
+
+# Compare with the remote branch when it exists, otherwise with origin/develop.
+base=$(git rev-parse --verify --quiet '@{upstream}' || git rev-parse --verify --quiet origin/develop || true)
+if [ -n "$base" ]; then
+  changed=$(git diff --name-only "$base"...HEAD)
+else
+  changed="frontend/ backend/"
+fi
+
+if echo "$changed" | grep -qE '^(frontend/|\.github/|\.githooks/|AGENTS\.md|README\.md)'; then
+  echo "pre-push: frontend checks"
+  cd "$root/frontend"
+  npm run format:check
+  npm run lint
+  npm run build
+  npm run typecheck
+fi
+
+if echo "$changed" | grep -q '^backend/'; then
+  echo "pre-push: backend checks"
+  cd "$root/backend"
+  npm run build
+fi

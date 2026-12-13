@@ -24,10 +24,10 @@ Early development. The public marketing site is built; the backend is set up but
 
 ## Tech stack
 
-| Part     | Folder      | Stack                                                     |
-| -------- | ----------- | --------------------------------------------------------- |
+| Part     | Folder      | Stack                                                          |
+| -------- | ----------- | -------------------------------------------------------------- |
 | Frontend | `frontend/` | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 |
-| Backend  | `backend/`  | Strapi 5 (headless CMS), TypeScript, SQLite in development |
+| Backend  | `backend/`  | Strapi 5 (headless CMS), TypeScript, SQLite in development     |
 
 ## Requirements
 
@@ -76,15 +76,18 @@ Open http://localhost:3000. The home page is the root route (`/`).
 
 ## Scripts
 
-| Where       | Command         | What it does                           |
-| ----------- | --------------- | -------------------------------------- |
-| `frontend/` | `npm run dev`   | Dev server on port 3000                |
-| `frontend/` | `npm run lint`  | ESLint                                 |
-| `frontend/` | `npm run build` | Production build                       |
-| `frontend/` | `npm run start` | Serve the production build             |
-| `backend/`  | `npm run dev`   | Strapi with auto-reload on port 1337   |
-| `backend/`  | `npm run build` | Build the admin panel                  |
-| `backend/`  | `npm run start` | Strapi without auto-reload             |
+| Where       | Command                | What it does                         |
+| ----------- | ---------------------- | ------------------------------------ |
+| `frontend/` | `npm run dev`          | Dev server on port 3000              |
+| `frontend/` | `npm run lint`         | ESLint                               |
+| `frontend/` | `npm run typecheck`    | TypeScript check, no output          |
+| `frontend/` | `npm run format:check` | Prettier check                       |
+| `frontend/` | `npm run format`       | Prettier fix                         |
+| `frontend/` | `npm run build`        | Production build                     |
+| `frontend/` | `npm run start`        | Serve the production build           |
+| `backend/`  | `npm run dev`          | Strapi with auto-reload on port 1337 |
+| `backend/`  | `npm run build`        | Build the admin panel                |
+| `backend/`  | `npm run start`        | Strapi without auto-reload           |
 
 ## Project layout
 
@@ -102,14 +105,22 @@ Open http://localhost:3000. The home page is the root route (`/`).
 └─ .github/workflows/ CI: lint, test and build for both apps on pull requests
 ```
 
+## Pre-push hook
+
+`npm install` in `frontend/` sets `core.hooksPath` to `.githooks/`. Before each push the hook runs the same checks as CI for the apps you changed. Skip it once with `git push --no-verify`. CI still runs the checks.
+
 ## Branching
 
 - `main`: stable.
-- `develop`: integration branch. Feature branches are merged here through pull requests.
+- `develop`: integration branch. The maintainer's feature branches are merged here through pull requests.
 - Work happens on `feature/*`, `docs/*` and similar branches cut from `develop`.
 
 CI runs on every pull request into `main` or `develop`.
 
-## For contributors and AI agents
+## Contributions
+
+This is a personal project. It is not open for contributions: pull requests and issues from others are not accepted.
+
+## AI agents
 
 See [AGENTS.md](AGENTS.md) for the project rules, commit format and review process.

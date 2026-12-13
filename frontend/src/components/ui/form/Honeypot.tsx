@@ -2,9 +2,18 @@
 // treats a filled value as spam.
 export default function Honeypot({ name = "website" }: { name?: string }) {
   return (
-    <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+    <div
+      aria-hidden="true"
+      className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+    >
       <label htmlFor={name}>Leave this field empty</label>
-      <input id={name} name={name} type="text" tabIndex={-1} autoComplete="off" />
+      <input
+        id={name}
+        name={name}
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+      />
     </div>
   );
 }

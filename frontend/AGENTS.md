@@ -3,6 +3,7 @@
 Rules for the Next.js web app in `frontend/`. Repo-wide rules (commits, review, branching, security basics) are in [../AGENTS.md](../AGENTS.md).
 
 <!-- BEGIN:nextjs-agent-rules -->
+
 # This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
@@ -24,12 +25,15 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, `react-slick` fo
 
 Run from `frontend/`.
 
-| Command         | What it does                                |
-| --------------- | ------------------------------------------- |
-| `npm install`   | Installs dependencies                       |
-| `npm run dev`   | Starts the web app on http://localhost:3000 |
-| `npm run lint`  | Runs ESLint                                 |
-| `npm run build` | Builds the web app                          |
+| Command                | What it does                                |
+| ---------------------- | ------------------------------------------- |
+| `npm install`          | Installs dependencies                       |
+| `npm run dev`          | Starts the web app on http://localhost:3000 |
+| `npm run lint`         | Runs ESLint                                 |
+| `npm run typecheck`    | Runs the TypeScript compiler, no output     |
+| `npm run format:check` | Checks formatting with Prettier             |
+| `npm run format`       | Fixes formatting with Prettier              |
+| `npm run build`        | Builds the web app                          |
 
 ## Layout
 

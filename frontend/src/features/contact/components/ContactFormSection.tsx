@@ -8,8 +8,8 @@ export default function ContactFormSection() {
           Contact
         </h2>
         <p className="mb-10 text-center text-base leading-[1.5]">
-          For any question, send us a message through the form below. We
-          promise to reply within 24 hours.
+          For any question, send us a message through the form below. We promise
+          to reply within 24 hours.
         </p>
         <div className="max-md:px-[10px]">
           <ContactForm />
