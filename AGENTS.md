@@ -35,7 +35,7 @@ Run each command from its own folder. The app-specific commands are in each app'
 
 - `npm install` in each folder installs that app's dependencies.
 - There are no test scripts yet. They are added here as they land.
-- CI (`.github/workflows/ci.yml`) runs on pull requests and pushes to `main` and `develop`. Frontend: lint and build. Backend: build.
+- CI (`.github/workflows/ci.yml`) runs on pull requests and pushes to `main` and `develop`. Frontend: format check, lint, build and typecheck. Backend: build.
 
 ## Rules
 

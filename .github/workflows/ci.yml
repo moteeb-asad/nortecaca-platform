@@ -40,11 +40,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Format check
+        run: npm run format:check
+
       - name: Lint
         run: npm run lint
 
       - name: Build
         run: npm run build
+
+      # After the build: next-env.d.ts and .next/types are generated there and
+      # git-ignored, so a typecheck on a fresh checkout would miss them.
+      - name: Typecheck
+        run: npm run typecheck
 
   backend:
     name: Backend checks
